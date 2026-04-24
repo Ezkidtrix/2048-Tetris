@@ -1,0 +1,14 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
+
+@font-face {
+  font-family: "font";
+  src: url("2048_tetris_font.ttf") format("truetype");
+}
