@@ -1,4 +1,6 @@
 # 2048-Tetris
+Demo: https://ezkidtrix.github.io/2048-Tetris/
+
 This idea originated from a mobile game I found a few years ago known as "Drop the Number: 2048" where it had falling tiles (tetris) with numbers on them and you had to combine them to form larger tiles (2048), which then gave me the idea to code my own version so I could change and customize the game to my liking. Over a couple of weeks and months I slowly developed the game and made it what it is now.
 
 ## How to play
