@@ -1,3 +1,4 @@
+// noprotect
 let grid, tileGrid;
 
 let lastX = 2, lastY = 0;
@@ -186,10 +187,6 @@ function display() {
   let scoreY = layout.boardY - 20;
   let sessionY = layout.boardY + layout.boardH + 25;
   
-  text("Score: " + format(score), width / 2, scoreY);
-  text("Press Esc to Reset", width / 2, scoreY - 30);
-  
-  text("Session Time: " + formatTime(sessionTime), width / 2, sessionY);
   let rangeY = sessionY + 50;
   
   let [mn, mx] = [2 ** minPower, 2 ** maxPower];
@@ -292,6 +289,18 @@ function display() {
   }
   
   displayGhostTile();
+  
+  textAlign("center", "center");
+  textFont("font");
+  textSize(25);
+  
+  fill(255);
+  noStroke();
+  
+  text("Score: " + format(score), width / 2, scoreY);
+  text("Press Esc to Reset", width / 2, scoreY - 30);
+  
+  text("Session Time: " + formatTime(sessionTime), width / 2, sessionY);
 }
 
 function displayGhostTile() {
@@ -873,7 +882,6 @@ async function moveDown() {
                 break;
               }
               
-              console.log(tile.y, maxY);
               await delay(1);
             }
           }
@@ -956,6 +964,8 @@ function findLastMove(x = lastX) {
 }
 
 function newTile() {
+  tileGrid[lastX][0].y = layout.boardY - tileSize / 2;
+  
   tileGrid[lastX][0].v = nextValue || 2 ** round(random(minPower, maxPower));
   tileGrid[lastX][0].y += fallSpeed;
   
